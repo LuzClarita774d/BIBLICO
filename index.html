@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Bíblicos Dijeron</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow"></p>
+        <h1>100 Bíblicos Dijeron</h1>
+      </div>
+      <div class="round-badge">Ronda <span id="roundNumber">1</span> de <span id="totalRounds">10</span></div>
+    </header>
+
+    <section class="scoreboard">
+      <article class="team-card team-one">
+        <div><span class="team-label">Equipo 1</span><h2 id="teamOneName">Equipo 1</h2></div>
+        <strong id="scoreOne">0</strong>
+      </article>
+      <div class="versus">VS</div>
+      <article class="team-card team-two">
+        <div><span class="team-label">Equipo 2</span><h2 id="teamTwoName">Equipo 2</h2></div>
+        <strong id="scoreTwo">0</strong>
+      </article>
+    </section>
+
+    <section class="game-layout">
+      <div class="board-panel">
+        <div class="question-header">
+          <span class="question-number">Pregunta <span id="questionNumber">1</span></span>
+          <h2 id="questionText">Cargando pregunta...</h2>
+          <p id="referenceText" class="reference"></p>
+        </div>
+
+        <div id="answersBoard" class="answers-board"></div>
+        <div id="message" class="message" aria-live="polite">Escribe la respuesta que diga el participante.</div>
+
+        <div class="search-row">
+          <input id="answerInput" type="text" autocomplete="off" placeholder="Escribe la respuesta aquí..." />
+          <button id="searchButton" class="primary">Buscar respuesta</button>
+        </div>
+
+        <div class="controls-row">
+          <button id="errorButton" class="danger"> Marcar error</button>
+          <button id="stealButton" class="warning" disabled> Robo de puntos</button>
+          <button id="failedStealButton" class="muted" disabled>Robo fallido</button>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-block">
+          <p class="panel-title">Turno actual</p>
+          <select id="activeTeam">
+            <option value="1">Equipo 1</option>
+            <option value="2">Equipo 2</option>
+          </select>
+          <label for="participantSelect">Participante</label>
+          <select id="participantSelect">
+            <option>Participante 1</option><option>Participante 2</option>
+            <option>Participante 3</option><option>Participante 4</option>
+          </select>
+          <p id="turnStatus" class="turn-status">Responde Equipo 1 · Participante 1</p>
+        </div>
+
+        <div class="bank-block">
+          <span>Puntos en juego</span>
+          <strong id="roundBank">0</strong>
+        </div>
+
+        <div class="panel-block actions">
+          <button id="saveRoundButton" class="success" disabled>Guardar ronda y seguir</button>
+          <button id="resetRoundButton" class="outline">Reiniciar ronda</button>
+          <button id="resetGameButton" class="outline">Nuevo juego</button>
+        </div>
+       
+      </aside>
+    </section>
+
+  </main>
+  <script src="juego.js"></script>
+</body>
+</html>
